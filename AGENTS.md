@@ -32,9 +32,12 @@ These instructions apply to every change in this repository.
 - Do not delete or silently replace established GitHub Actions workflows. In
   particular, preserve `release.yml`, `workflow-runs-clean-up.yml`, and their
   established triggers and behavior.
-- Secure workflows in place with least-privilege permissions and full commit-SHA
-  action pins. Do not mistake a third-party action for unwanted code when the user
-  deliberately chose it.
+- Secure workflows in place with least-privilege permissions. Do not mistake a
+  third-party action for unwanted code when the user deliberately chose it.
+- Never pin by SHA: reference actions by version tag (`actions/checkout@v7`) and
+  container images by tag (`golang:1.27.4-alpine3.24`), never by commit SHA or
+  `@sha256:` digest, in workflows, Dockerfiles, and Compose files. Do not add SHA
+  pins as an audit or hardening step either; Dependabot keeps the tags current.
 - `workflow-runs-clean-up.yml` must use `Mattraks/delete-workflow-runs`, retain runs
   for seven days, and keep at least one run per workflow unless the user requests a
   policy change.

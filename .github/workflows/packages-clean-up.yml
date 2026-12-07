@@ -25,7 +25,7 @@ jobs:
       # The behaviour is kept as configured; replacing it with a manifest-aware
       # retention tool is a maintainer decision.
       - name: Delete old packages
-        uses: actions/delete-package-versions@e5bc658cc4c965c472efe991f8beea3981499c55 # v5.0.0
+        uses: actions/delete-package-versions@v5
         with:
           package-name: objectshare
           package-type: container
