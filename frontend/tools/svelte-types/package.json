@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "svelte2tsx": "0.7.63",
+    "svelte2tsx": "0.7.64",
     "typescript": "6.0.3"
   }
 }
