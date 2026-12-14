@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.28
-FROM --platform=$BUILDPLATFORM node:26.14.0-alpine3.24 AS frontend
+FROM --platform=$BUILDPLATFORM node:26.15.0-alpine3.24 AS frontend
 WORKDIR /src/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 COPY frontend/tools/svelte-types/package.json ./tools/svelte-types/package.json
