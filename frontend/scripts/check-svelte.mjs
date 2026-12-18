@@ -37,9 +37,10 @@ try {
   await copy(resolve(root, 'src'));
   const config = JSON.parse(await readFile(join(root, 'tsconfig.json'), 'utf8'));
   config.compilerOptions.jsx = 'preserve';
+  delete config.contentMappers;
   config.include = ['src/**/*.ts', 'src/**/*.tsx', shim, shim.replace('svelte-shims-v4.d.ts', 'svelte-jsx-v4.d.ts')];
   await writeFile(join(output, 'tsconfig.json'), JSON.stringify(config));
-  const result = spawnSync(process.execPath, [join(root, 'node_modules/typescript/bin/tsc'), '--project', join(output, 'tsconfig.json')], { stdio: 'inherit' });
+  const result = spawnSync(process.execPath, [join(root, 'node_modules/@typescript/native/bin/tsc'), '--project', join(output, 'tsconfig.json')], { stdio: 'inherit' });
   if (result.error) throw result.error;
   process.exitCode = result.status || (warnings ? 1 : 0);
 } finally {

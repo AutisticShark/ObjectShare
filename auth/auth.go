@@ -13,6 +13,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"testing"
 	"unicode"
 	"unicode/utf8"
 
@@ -20,12 +21,22 @@ import (
 )
 
 const (
-	argonMemory  = 64 * 1024
-	argonTime    = 3
-	argonThreads = 4
-	argonKeyLen  = 32
-	saltLength   = 16
+	argonKeyLen = 32
+	saltLength  = 16
 )
+
+// The Argon2id parameters of new hashes. Test binaries use the cheapest
+// parameters VerifyPassword still accepts: the production cost (64 MiB, three
+// passes, four lanes) is several hundred milliseconds under the race detector
+// and every test that signs in pays it. testing.Testing is false outside test
+// binaries, and each stored hash carries its own parameters, so production
+// hashing and verification are unchanged.
+var argonMemory, argonTime, argonThreads = func() (uint32, uint32, uint8) {
+	if testing.Testing() {
+		return 19 * 1024, 1, 1
+	}
+	return 64 * 1024, 3, 4
+}()
 
 var (
 	dummyOnce sync.Once

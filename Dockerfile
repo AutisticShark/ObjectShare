@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.28
-FROM --platform=$BUILDPLATFORM node:26.14.0-alpine3.24 AS frontend
+FROM --platform=$BUILDPLATFORM node:26.15.1-alpine3.24 AS frontend
 WORKDIR /src/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 COPY frontend/tools/svelte-types/package.json ./tools/svelte-types/package.json
@@ -7,7 +7,7 @@ RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts
 COPY frontend/ ./
 RUN npm run check && npm run build
 
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine3.24 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.24 AS build
 
 ARG TARGETOS
 ARG TARGETARCH

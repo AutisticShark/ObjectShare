@@ -169,6 +169,7 @@ func TestSlowProxiedUploadStillReceivesItsResponse(t *testing.T) {
 		"slow storage": {storePause: 200 * time.Millisecond},
 	} {
 		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 			repository := &memoryRepository{files: make(map[string]*db.FileList)}
 			storage := &trickleStorage{memoryStorage: &memoryStorage{objects: make(map[string][]byte)}, pause: test.storePause}
 			cfg := &config.ServiceConfig{MaxFileSize: 1, StorageService: "filesystem", Encryption: &config.EncryptionConfig{},

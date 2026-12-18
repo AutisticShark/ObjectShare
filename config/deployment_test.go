@@ -107,6 +107,12 @@ func TestEveryParsedVariableIsInTheREADME(t *testing.T) {
 		t.Fatal(err)
 	}
 	text := string(readme)
+	// A name is documented literally when it appears as a whole word. Indexing the
+	// words once replaces a `\bNAME\b` scan of the whole README per variable.
+	words := map[string]bool{}
+	for _, word := range regexp.MustCompile(`\w+`).FindAllString(text, -1) {
+		words[word] = true
+	}
 	var patterns []*regexp.Regexp
 	for _, documented := range regexp.MustCompile(`OBJECTSHARE_[A-Z0-9_]*(?:\*|<PROVIDER>)[A-Z0-9_]*`).FindAllString(text, -1) {
 		if documented == "OBJECTSHARE_*" {
@@ -118,7 +124,7 @@ func TestEveryParsedVariableIsInTheREADME(t *testing.T) {
 	}
 	for _, name := range parsedEnvironmentNames(t) {
 		// The email table names variables by the documented OBJECTSHARE_EMAIL_ prefix.
-		if regexp.MustCompile(`\b`+name+`\b`).MatchString(text) || strings.HasPrefix(name, "OBJECTSHARE_EMAIL_") {
+		if words[name] || strings.HasPrefix(name, "OBJECTSHARE_EMAIL_") {
 			continue
 		}
 		if !slices.ContainsFunc(patterns, func(pattern *regexp.Regexp) bool { return pattern.MatchString(name) }) {

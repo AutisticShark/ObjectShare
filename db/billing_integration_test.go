@@ -44,6 +44,11 @@ func creditTestSettings(t testing.TB) *pgx.ConnConfig {
 	if dsn == "" {
 		t.Skip("set OBJECTSHARE_TEST_POSTGRES_DSN to run PostgreSQL transaction tests")
 	}
+	// Every caller works in its own schema, and creating and migrating one is
+	// mostly waiting on PostgreSQL, so these tests overlap instead of queueing.
+	if parallel, ok := t.(interface{ Parallel() }); ok {
+		parallel.Parallel()
+	}
 	settings, err := pgx.ParseConfig(dsn)
 	if err != nil {
 		t.Fatal("invalid test PostgreSQL DSN")

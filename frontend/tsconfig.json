@@ -12,5 +12,6 @@
     "skipLibCheck": true,
     "types": ["vite/client", "node"]
   },
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
   "include": ["src/**/*.ts", "e2e/**/*.ts", "vite.config.ts", "playwright.config.ts"]
 }
